@@ -196,11 +196,11 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   {i < process.length - 1 && (
                     <div className="hidden lg:block absolute top-5 left-full w-full h-px border-t border-dashed border-stone-300 dark:border-stone-700 -ml-4 z-0" style={{ width: 'calc(100% - 2.5rem)' }} />
                   )}
-                  <div className="relative z-10">
-                    <div className="font-serif text-5xl font-light text-gold-200 dark:text-gold-900 mb-3 leading-none">
+                  <div className="relative z-10 ">
+                    {/* <div className="font-serif text-5xl font-light text-gold-200 dark:text-gold-900 mb-3 leading-none">
                       {step.step}
-                    </div>
-                    <h3 className="font-serif text-xl font-light text-stone-900 dark:text-stone-50 mb-3">
+                    </div> */}
+                    <h3 className="font-serif text-xl font-light text-stone-900 dark:text-stone-50 mb-3 pt-12">
                       {step.title}
                     </h3>
                     <p className="text-stone-500 dark:text-stone-400 text-sm font-light leading-relaxed">

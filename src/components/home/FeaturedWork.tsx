@@ -38,7 +38,7 @@ export function FeaturedWork({ onNavigate }: FeaturedWorkProps) {
               className={i === 0 || i === 3 ? 'col-span-2 md:col-span-1' : ''}
             >
               <div className="group relative overflow-hidden bg-stone-100 dark:bg-stone-900 cursor-pointer"
-                style={{ aspectRatio: i === 0 ? '16/10' : i % 3 === 0 ? '3/4' : '3/4' }}
+                style={{ aspectRatio: i === 0 ? '12/16' : i % 3 === 0 ? '3/4' : '3/4' }}
                 onClick={() => {
                   onNavigate('portfolio');
                   window.scrollTo({ top: 0, behavior: 'smooth' });

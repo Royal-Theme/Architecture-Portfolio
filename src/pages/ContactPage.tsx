@@ -32,11 +32,17 @@ export function ContactPage() {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
-
+const [loading, setLoading] = useState(false);
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  e.preventDefault();
+
+  setLoading(true);
+
+  setTimeout(() => {
+    setLoading(false);
     setSubmitted(true);
-  };
+  }, 1500); 
+};
 
 const inputBase =
   'w-full bg-transparent border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 px-4 py-3.5 text-sm font-light placeholder-stone-400 dark:placeholder-stone-400 focus:outline-none focus:border-gold-500 dark:focus:border-gold-500 transition-colors duration-200';
@@ -119,22 +125,28 @@ const inputBase =
             </div>
 
             <div className="lg:col-span-2">
-              {submitted ? (
-                <ScrollReveal>
-                  <div className="flex flex-col items-center justify-center py-20 text-center">
-                    <div className="w-16 h-16 bg-gold-100 dark:bg-gold-900/20 flex items-center justify-center mb-6">
-                      <CheckCircle size={28} className="text-gold-600 dark:text-gold-400" strokeWidth={1.5} />
-                    </div>
-                    <h3 className="heading-display text-3xl text-stone-900 dark:text-stone-50 mb-4">
-                      Thank You, {form.name.split(' ')[0]}
-                    </h3>
-                    <p className="text-stone-500 dark:text-stone-400 font-light text-base max-w-md leading-relaxed">
-                      We're so excited to hear about your wedding! We'll be in touch
-                      within 24 hours to discuss availability and next steps.
-                    </p>
-                  </div>
-                </ScrollReveal>
-              ) : (
+             {loading ? (
+  <div className="flex flex-col items-center justify-center py-20 text-center">
+    <div className="w-10 h-10 border-2 border-gold-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+    <p className="text-stone-500 dark:text-stone-400 text-sm tracking-wide">
+      Sending your inquiry...
+    </p>
+  </div>
+) : submitted ? (
+  <ScrollReveal>
+    <div className="flex flex-col items-center justify-center py-20 text-center">
+      <div className="w-16 h-16 bg-gold-100 dark:bg-gold-900/20 flex items-center justify-center mb-6">
+        <CheckCircle size={28} className="text-gold-600 dark:text-gold-400" strokeWidth={1.5} />
+      </div>
+      <h3 className="heading-display text-3xl text-stone-900 dark:text-stone-50 mb-4">
+        Thank You, {form.name ? form.name.split(' ')[0] : 'Guest'}
+      </h3>
+      <p className="text-stone-500 dark:text-stone-400 font-light text-base max-w-md leading-relaxed">
+        We're so excited to hear about your wedding! We'll be in touch within 24 hours.
+      </p>
+    </div>
+  </ScrollReveal>
+): (
                 <ScrollReveal direction="right">
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -252,7 +264,7 @@ const inputBase =
                           name="style"
                           value={form.style}
                           onChange={handleChange}
-                          className={`${inputBase} cursor-pointer`}
+                          className={`${inputBase} ${selectFix} cursor-pointer`}
                         >
                           <option value="">Select a style</option>
                           {weddingStyles.map((s) => (
@@ -303,7 +315,7 @@ const inputBase =
                         name="hearAboutUs"
                         value={form.hearAboutUs}
                         onChange={handleChange}
-                        className={`${inputBase} cursor-pointer`}
+                        className={`${inputBase} ${selectFix} cursor-pointer`}
                       >
                         <option value="">Select an option</option>
                         <option>Instagram</option>

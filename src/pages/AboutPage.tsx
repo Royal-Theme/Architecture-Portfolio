@@ -181,15 +181,23 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               { award: 'Top Rated Studio', org: 'Brides Magazine', year: '2024' },
             ].map((award, i) => (
               <ScrollReveal key={award.org} delay={(i * 100) as 0 | 100 | 200 | 300}>
-                <div className="p-6 border border-stone-200 dark:border-stone-800 text-center">
-                  <div className="font-serif text-[15px] text-gold-600 dark:text-gold-400 uppercase tracking-widest mb-1">
-                    {award.year}
-                  </div>
-                  <div className="font-serif text-lg tracking-wide text-stone-900 dark:text-stone-50 font-light mb-1">
-                    {award.award}
-                  </div>
-                  <div className="text-stone-400 text-xs tracking-wide font-light">{award.org}</div>
-                </div>
+                <div className="h-full flex flex-col justify-between p-6 border border-stone-200 dark:border-stone-800 text-center">
+        
+        <div>
+          <div className="font-serif text-[15px] text-gold-600 dark:text-gold-400 uppercase tracking-widest mb-1">
+            {award.year}
+          </div>
+
+          <div className="font-serif text-lg tracking-wide text-stone-900 dark:text-stone-50 font-light mb-1">
+            {award.award}
+          </div>
+
+          <div className="text-stone-400 text-xs tracking-wide font-light">
+            {award.org}
+          </div>
+        </div>
+
+      </div>
               </ScrollReveal>
             ))}
           </div>

@@ -101,15 +101,15 @@ export function Header({ currentPage, onNavigate, isDark, toggleTheme }: HeaderP
 
             {/* Book Now */}
             <button
-              onClick={() => handleNav('contact')}
-              className={`hidden md:inline-flex items-center text-xs tracking-[0.2em] uppercase font-medium px-6 py-2.5 border transition-all duration-300 ${
-                scrolled
-                  ? 'border-stone-900 dark:border-stone-300 text-stone-900 dark:text-stone-100 hover:bg-stone-900 hover:text-cream-50 dark:hover:bg-stone-100 dark:hover:text-stone-900'
-                  : 'border-gold-600 dark:border-white text-gold-600 dark:text-white'
-              }`}
-            >
-              Book Now
-            </button>
+  onClick={() => handleNav('contact')}
+  className={`hidden md:inline-flex items-center text-xs tracking-[0.2em] uppercase font-medium px-6 py-2.5 border transition-all duration-300 ${
+    scrolled
+      ? 'border-stone-900 dark:border-stone-300 text-stone-900 dark:text-stone-100 hover:bg-stone-900 hover:text-white dark:hover:bg-stone-100 dark:hover:text-stone-900'
+      : 'border-gold-600 text-gold-600 dark:border-white dark:text-white hover:bg-gold-600 hover:text-white dark:hover:bg-white dark:hover:text-stone-900'
+  }`}
+>
+  Book Now
+</button>
 
             {/* Mobile Menu Button */}
             <button

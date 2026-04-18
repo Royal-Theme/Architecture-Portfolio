@@ -10,7 +10,7 @@ export const navLinks: NavLink[] = [
 export const galleryImages: GalleryImage[] = [
   {
     id: '1',
-    src: 'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    src: 'https://plus.unsplash.com/premium_photo-1669366650300-537265d8a957?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bXVzbGltJTIwd2VkZGluZ3xlbnwwfHwwfHx8MA%3D%3D',
     alt: 'Couple embracing at golden hour',
     category: 'weddings',
     location: 'Tuscany, Italy',
