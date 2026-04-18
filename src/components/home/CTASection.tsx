@@ -10,7 +10,7 @@ export function CTASection({ onNavigate }: CTASectionProps) {
     <section className="relative py-36 overflow-hidden">
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.pexels.com/photos/2253843/pexels-photo-2253843.jpeg?auto=compress&cs=tinysrgb&w=2000"
+          src="https://images.pexels.com/photos/1462630/pexels-photo-1462630.jpeg?auto=compress&cs=tinysrgb&w=1200"
           alt="Wedding celebration"
           className="w-full h-full object-cover object-center"
         />

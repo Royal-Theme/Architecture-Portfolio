@@ -12,7 +12,7 @@ export function Testimonials() {
   const next = () => setActiveIndex((i) => (i === testimonials.length - 1 ? 0 : i + 1));
 
   return (
-    <section className="py-32 px-6 lg:px-10 bg-cream-50 dark:bg-stone-950 overflow-hidden">
+    <section className="py-20 px-6 lg:px-10 bg-cream-50 dark:bg-stone-950 overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <ScrollReveal>

@@ -41,6 +41,8 @@ export function Header({ currentPage, onNavigate, isDark, toggleTheme }: HeaderP
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="flex items-center justify-between h-20">
+          
+          {/* Logo */}
           <button
             onClick={() => handleNav('home')}
             className="flex items-center gap-2.5 group"
@@ -48,20 +50,29 @@ export function Header({ currentPage, onNavigate, isDark, toggleTheme }: HeaderP
             <div className="w-8 h-8 bg-gold-600 dark:bg-gold-500 flex items-center justify-center">
               <Camera size={14} className="text-white" strokeWidth={1.5} />
             </div>
-            <span className="font-serif text-xl font-light tracking-widest text-stone-900 dark:text-stone-50">
+            <span
+              className={`font-serif text-xl font-light tracking-widest ${
+                scrolled
+                  ? 'text-stone-900 dark:text-stone-50'
+                  : 'text-gold-600 dark:text-white'
+              }`}
+            >
               Lumière
             </span>
           </button>
 
+          {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-10">
             {navLinks.map((link) => (
               <button
                 key={link.page}
                 onClick={() => handleNav(link.page)}
-                className={`relative text-xs tracking-[0.2em] uppercase font-sans font-medium transition-colors duration-200 pb-0.5 ${
+                className={`relative text-xs tracking-[0.2em] uppercase font-sans font-medium pb-0.5 ${
                   currentPage === link.page
                     ? 'text-gold-600 dark:text-gold-400'
-                    : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100'
+                    : scrolled
+                    ? 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100'
+                    : 'text-gold-600 dark:text-white'
                 }`}
               >
                 {link.label}
@@ -72,24 +83,41 @@ export function Header({ currentPage, onNavigate, isDark, toggleTheme }: HeaderP
             ))}
           </nav>
 
+          {/* Right Side */}
           <div className="flex items-center gap-4">
+            
+            {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="w-9 h-9 flex items-center justify-center text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100 transition-colors duration-200"
+              className={`w-9 h-9 flex items-center justify-center transition-colors ${
+                scrolled
+                  ? 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100'
+                  : 'text-gold-600 dark:text-white'
+              }`}
               aria-label="Toggle theme"
             >
               {isDark ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />}
             </button>
 
+            {/* Book Now */}
             <button
               onClick={() => handleNav('contact')}
-              className="hidden md:inline-flex items-center text-xs tracking-[0.2em] uppercase font-medium px-6 py-2.5 border border-stone-900 dark:border-stone-300 text-stone-900 dark:text-stone-100 hover:bg-stone-900 hover:text-cream-50 dark:hover:bg-stone-100 dark:hover:text-stone-900 transition-all duration-300"
+              className={`hidden md:inline-flex items-center text-xs tracking-[0.2em] uppercase font-medium px-6 py-2.5 border transition-all duration-300 ${
+                scrolled
+                  ? 'border-stone-900 dark:border-stone-300 text-stone-900 dark:text-stone-100 hover:bg-stone-900 hover:text-cream-50 dark:hover:bg-stone-100 dark:hover:text-stone-900'
+                  : 'border-gold-600 dark:border-white text-gold-600 dark:text-white'
+              }`}
             >
               Book Now
             </button>
 
+            {/* Mobile Menu Button */}
             <button
-              className="md:hidden w-9 h-9 flex items-center justify-center text-stone-700 dark:text-stone-300"
+              className={`md:hidden w-9 h-9 flex items-center justify-center ${
+                scrolled
+                  ? 'text-stone-700 dark:text-stone-300'
+                  : 'text-gold-600 dark:text-white'
+              }`}
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
             >
@@ -99,13 +127,14 @@ export function Header({ currentPage, onNavigate, isDark, toggleTheme }: HeaderP
         </div>
       </div>
 
+      {/* Mobile Menu */}
       {mobileOpen && (
         <div className="md:hidden border-t border-stone-200 dark:border-stone-800 bg-cream-50 dark:bg-stone-950 px-6 py-8 flex flex-col gap-6">
           {navLinks.map((link) => (
             <button
               key={link.page}
               onClick={() => handleNav(link.page)}
-              className={`text-left text-sm tracking-[0.2em] uppercase font-medium transition-colors ${
+              className={`text-left text-sm tracking-[0.2em] uppercase font-medium ${
                 currentPage === link.page
                   ? 'text-gold-600 dark:text-gold-400'
                   : 'text-stone-700 dark:text-stone-300'
@@ -116,7 +145,7 @@ export function Header({ currentPage, onNavigate, isDark, toggleTheme }: HeaderP
           ))}
           <button
             onClick={() => handleNav('contact')}
-            className="mt-2 text-xs tracking-[0.2em] uppercase font-medium px-6 py-3 border border-stone-900 dark:border-stone-300 text-stone-900 dark:text-stone-100 hover:bg-stone-900 hover:text-cream-50 transition-all duration-300 text-center"
+            className="mt-2 text-xs tracking-[0.2em] uppercase font-medium px-6 py-3 border-2 border-stone-900 dark:border-stone-300 text-stone-900 dark:text-stone-100 hover:bg-stone-900 hover:text-cream-50 transition-all duration-300 text-center"
           >
             Book Now
           </button>

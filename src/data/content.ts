@@ -26,7 +26,7 @@ export const galleryImages: GalleryImage[] = [
   },
   {
     id: '3',
-    src: 'https://images.pexels.com/photos/2253843/pexels-photo-2253843.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    src: 'https://images.pexels.com/photos/1462630/pexels-photo-1462630.jpeg?auto=compress&cs=tinysrgb&w=1200',
     alt: 'First dance under string lights',
     category: 'weddings',
     location: 'Napa Valley, CA',

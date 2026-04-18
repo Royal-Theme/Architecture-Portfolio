@@ -38,9 +38,10 @@ export function ContactPage() {
     setSubmitted(true);
   };
 
-  const inputBase =
-    'w-full bg-transparent border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 px-4 py-3.5 text-sm font-light placeholder-stone-400 dark:placeholder-stone-600 focus:outline-none focus:border-gold-500 dark:focus:border-gold-500 transition-colors duration-200';
-
+const inputBase =
+  'w-full bg-transparent border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 px-4 py-3.5 text-sm font-light placeholder-stone-400 dark:placeholder-stone-400 focus:outline-none focus:border-gold-500 dark:focus:border-gold-500 transition-colors duration-200';
+  const selectFix =
+  'bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100';
   return (
     <main className="min-h-screen pt-20">
       <section className="relative py-32 overflow-hidden">
@@ -216,7 +217,7 @@ export function ContactPage() {
                           name="guestCount"
                           value={form.guestCount}
                           onChange={handleChange}
-                          className={`${inputBase} cursor-pointer`}
+                          className={`${inputBase} ${selectFix} cursor-pointer`}
                         >
                           <option value="">Select guest count</option>
                           <option>Under 50</option>
@@ -267,7 +268,7 @@ export function ContactPage() {
                           name="budget"
                           value={form.budget}
                           onChange={handleChange}
-                          className={`${inputBase} cursor-pointer`}
+                          className={`${inputBase} ${selectFix} cursor-pointer`}
                         >
                           <option value="">Select a range</option>
                           <option>Under $3,000</option>

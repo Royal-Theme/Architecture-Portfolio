@@ -11,7 +11,7 @@ const featured = galleryImages.slice(0, 6);
 
 export function FeaturedWork({ onNavigate }: FeaturedWorkProps) {
   return (
-    <section id="featured" className="py-32 px-6 lg:px-10 bg-cream-50 dark:bg-stone-950">
+    <section id="featured" className="py-24 px-6 lg:px-10 bg-cream-50 dark:bg-stone-950">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <ScrollReveal>

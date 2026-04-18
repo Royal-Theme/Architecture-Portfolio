@@ -89,10 +89,10 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="border-t border-stone-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-stone-600 text-xs font-light tracking-wide">
+          <p className="text-stone-400 text-xs font-light tracking-wide">
             &copy; {new Date().getFullYear()} Lumière Studios. All rights reserved.
           </p>
-          <p className="text-stone-600 text-xs font-light">
+          <p className="text-stone-400 text-xs font-light">
             Wedding Photography &middot; Engagements &middot; Elopements
           </p>
         </div>

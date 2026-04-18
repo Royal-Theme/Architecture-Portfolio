@@ -8,7 +8,7 @@ interface AboutTeaserProps {
 
 export function AboutTeaser({ onNavigate }: AboutTeaserProps) {
   return (
-    <section className="py-32 px-6 lg:px-10 bg-cream-100 dark:bg-stone-900 overflow-hidden">
+    <section className="py-20 px-6 lg:px-10 bg-cream-100 dark:bg-stone-900 overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           <ScrollReveal direction="left">

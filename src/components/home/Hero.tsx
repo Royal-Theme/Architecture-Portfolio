@@ -15,7 +15,7 @@ export function Hero({ onNavigate }: HeroProps) {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen pt-16 flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=2000"
@@ -48,7 +48,7 @@ export function Hero({ onNavigate }: HeroProps) {
             transition: 'opacity 0.9s ease 0.4s, transform 0.9s ease 0.4s',
           }}
         >
-          <h1 className="heading-display text-5xl md:text-7xl lg:text-8xl text-stone-50 mb-6">
+          <h1 className="heading-display text-4xl md:text-5xl lg:text-8xl text-stone-50 mb-4">
             Your Love Story,
             <br />
             <em className="italic font-extralight text-cream-300">Immortalized</em>
@@ -64,7 +64,7 @@ export function Hero({ onNavigate }: HeroProps) {
             transition: 'opacity 0.8s ease 0.65s, transform 0.8s ease 0.65s',
           }}
         >
-          <p className="text-stone-300 text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto mb-12 tracking-wide">
+          <p className="text-stone-300 text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto mb-4 tracking-wide">
             From the quiet glances to the joyful tears — we capture every detail
             of your wedding day with artistry and soul, preserving memories that
             will move you for a lifetime.
@@ -98,7 +98,7 @@ export function Hero({ onNavigate }: HeroProps) {
         onClick={() => {
           document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth' });
         }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-stone-400 hover:text-stone-200 transition-colors duration-200"
+        className="absolute bottom-8 right-8 z-10 flex flex-col items-center gap-2 text-stone-400 hover:text-stone-200 transition-colors duration-200"
         style={{
           opacity: loaded ? 1 : 0,
           transition: 'opacity 0.8s ease 1.2s',

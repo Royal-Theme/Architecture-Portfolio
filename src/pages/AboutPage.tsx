@@ -73,7 +73,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                     loading="lazy"
                   />
                 </div>
-                <div className="absolute -bottom-6 -right-6 bg-gold-600 text-white p-6 max-w-xs">
+                <div className="absolute -bottom-6 sm:-right-6 -right-2 bg-gold-600 text-white p-6 max-w-xs">
                   <p className="font-serif text-lg italic font-light">
                     "The best wedding photographs don't just show what happened.
                     They make you feel it again."
@@ -182,13 +182,13 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             ].map((award, i) => (
               <ScrollReveal key={award.org} delay={(i * 100) as 0 | 100 | 200 | 300}>
                 <div className="p-6 border border-stone-200 dark:border-stone-800 text-center">
-                  <div className="font-serif text-xs text-gold-600 dark:text-gold-400 uppercase tracking-widest mb-1">
+                  <div className="font-serif text-[15px] text-gold-600 dark:text-gold-400 uppercase tracking-widest mb-1">
                     {award.year}
                   </div>
-                  <div className="font-serif text-lg text-stone-900 dark:text-stone-50 font-light mb-1">
+                  <div className="font-serif text-lg tracking-wide text-stone-900 dark:text-stone-50 font-light mb-1">
                     {award.award}
                   </div>
-                  <div className="text-stone-400 text-xs font-light">{award.org}</div>
+                  <div className="text-stone-400 text-xs tracking-wide font-light">{award.org}</div>
                 </div>
               </ScrollReveal>
             ))}

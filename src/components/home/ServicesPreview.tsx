@@ -10,7 +10,7 @@ interface ServicesPreviewProps {
 
 export function ServicesPreview({ onNavigate }: ServicesPreviewProps) {
   return (
-    <section className="py-32 px-6 lg:px-10 bg-cream-100 dark:bg-stone-900">
+    <section className="py-20 px-6 lg:px-10 bg-cream-100 dark:bg-stone-900">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <ScrollReveal>

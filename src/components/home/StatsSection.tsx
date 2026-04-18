@@ -3,7 +3,7 @@ import { stats } from '../../data/content';
 
 export function StatsSection() {
   return (
-    <section className="py-24 bg-stone-900 dark:bg-stone-950">
+    <section className="pb-24 bg-stone-10 dark:bg-stone-950">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-0 md:divide-x divide-stone-700">
           {stats.map((stat, i) => (
